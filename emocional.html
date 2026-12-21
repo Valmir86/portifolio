@@ -3,629 +3,1157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Espaço Terapêutico | Acolhimento Psicológico</title>
+<meta name="theme-color" content="#080d1b">
+<meta name="description" content="Espaço Terapêutico: acolhimento, reflexão, autoconhecimento e cuidado emocional.">
+<title>Espaço Terapêutico | Acolhimento Emocional</title>
+
 <style>
-/* =========================
-   RESET GLOBAL
-========================= */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: 'Segoe UI', sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d1b;
+    --surface: rgba(17,29,52,.82);
+    --primary: #00e5ff;
+    --secondary: #9b6cff;
+    --green: #50e3c2;
+    --text: #edf5ff;
+    --muted: #9baac2;
+    --border: rgba(105,176,255,.18);
+    --shadow: 0 15px 45px rgba(0,0,0,.35);
 }
 
-:root{
-    --primary:#7f5af0;
-    --secondary:#2cb67d;
-    --bg-dark:#0f111a;
-    --glass:rgba(255,255,255,0.06);
-    --border:rgba(255,255,255,0.12);
-    --text-soft:rgba(255,255,255,0.75);
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-    min-height:100vh;
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "Inter", Arial, sans-serif;
     background:
-        radial-gradient(circle at 20% 20%, #1b1f3a, transparent 50%),
-        radial-gradient(circle at 80% 80%, #1a1c2f, transparent 50%),
-        var(--bg-dark);
-    color:#f1f1f1;
-    overflow-x:hidden;
+        radial-gradient(circle at 15% 10%, rgba(0,229,255,.09), transparent 30%),
+        radial-gradient(circle at 85% 35%, rgba(155,108,255,.12), transparent 35%),
+        linear-gradient(135deg,#070b16,#0b1428 55%,#080d1b);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/* =========================
-   HEADER
-========================= */
-header{
-    text-align:center;
-    padding:80px 20px 30px;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .16;
+    background-image:
+        linear-gradient(rgba(0,229,255,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,229,255,.08) 1px,transparent 1px);
+    background-size: 45px 45px;
 }
 
-header h1{
-    font-size:3rem;
-    font-weight:300;
-    letter-spacing:1px;
-    background:linear-gradient(90deg,#fff,var(--primary));
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
+button,textarea,select { font: inherit; }
+button { cursor: pointer; }
+
+.ambient {
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .17;
+    pointer-events: none;
+    z-index: -1;
+    animation: float 9s ease-in-out infinite alternate;
 }
 
-header p{
-    margin-top:15px;
-    color:var(--text-soft);
-    font-size:1.1rem;
+.ambient.one {
+    background: var(--primary);
+    top: 12%;
+    left: -130px;
 }
 
-/* =========================
-   NAV
-========================= */
-nav{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    flex-wrap:wrap;
-    margin-bottom:40px;
+.ambient.two {
+    background: var(--secondary);
+    right: -120px;
+    bottom: 10%;
+    animation-delay: 2s;
 }
 
-nav button{
-    padding:12px 30px;
-    border-radius:50px;
-    border:1px solid var(--border);
-    background:var(--glass);
-    color:white;
-    backdrop-filter:blur(12px);
-    cursor:pointer;
-    transition:0.3s ease;
-    font-weight:500;
+@keyframes float {
+    from { transform: translateY(-20px); }
+    to { transform: translateY(35px); }
 }
 
-nav button:hover{
-    background:linear-gradient(135deg,var(--primary),#9f7aea);
-    box-shadow:0 0 20px rgba(127,90,240,0.5);
-    transform:translateY(-3px);
+/* CABEÇALHO */
+
+header {
+    text-align: center;
+    padding: 70px 20px 60px;
+    background: linear-gradient(120deg,rgba(9,19,39,.94),rgba(23,29,62,.78));
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
 }
 
-/* =========================
-   SEÇÕES
-========================= */
-section{
-    display:none;
-    animation:fadeIn 0.6s ease;
+.header-tag {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    border: 1px solid rgba(0,229,255,.25);
+    border-radius: 30px;
+    color: var(--primary);
+    background: rgba(0,229,255,.06);
+    font-size: .75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
-section.active{
-    display:block;
+.logo {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 24px;
+    font-size: 2.3rem;
+    color: var(--primary);
+    background: rgba(0,229,255,.08);
+    border: 1px solid rgba(0,229,255,.35);
+    box-shadow: 0 0 30px rgba(0,229,255,.15);
 }
 
-@keyframes fadeIn{
-    from{opacity:0; transform:translateY(10px);}
-    to{opacity:1; transform:translateY(0);}
+header h1 {
+    font-size: clamp(2rem,5vw,3.5rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    background: linear-gradient(90deg,#fff,var(--primary),#b89aff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-/* =========================
-   CARD PRINCIPAL
-========================= */
-.box{
-    max-width:950px;
-    margin:60px auto;
-    padding:50px;
-    border-radius:25px;
-    background:var(--glass);
-    backdrop-filter:blur(20px);
-    border:1px solid var(--border);
-    box-shadow:0 0 60px rgba(0,0,0,0.5);
+header p {
+    max-width: 680px;
+    margin: 15px auto 0;
+    color: var(--muted);
 }
 
-.box h2{
-    text-align:center;
-    margin-bottom:35px;
-    font-weight:400;
-    font-size:1.8rem;
+/* NAVEGAÇÃO */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 13px;
+    background: rgba(7,13,27,.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
 }
 
-/* =========================
-   CHAT ESTILO APP
-========================= */
-.chat-box{
-    background:rgba(0,0,0,0.35);
-    padding:20px;
-    border-radius:20px;
-    min-height:120px;
-    max-height:320px;
-    overflow-y:auto;
-    margin-bottom:25px;
-    scrollbar-width:thin;
+nav button {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 10px 15px;
+    background: transparent;
+    color: var(--muted);
+    font-size: .88rem;
+    transition: .3s;
 }
 
-.bot-message,
-.user-message{
-    padding:14px 18px;
-    border-radius:20px;
-    margin-bottom:12px;
-    max-width:75%;
-    animation:fadeIn 0.4s ease;
+nav button:hover,
+nav button.active {
+    color: var(--primary);
+    background: rgba(0,229,255,.08);
+    border-color: rgba(0,229,255,.25);
 }
 
-.bot-message{
-    background:linear-gradient(135deg,#1f2235,#252845);
-    align-self:flex-start;
+/* CONTEÚDO */
+
+main {
+    width: min(1120px,100%);
+    margin: 45px auto;
+    padding: 0 22px;
 }
 
-.user-message{
-    background:linear-gradient(135deg,var(--primary),#6c63ff);
-    align-self:flex-end;
-    margin-left:auto;
+section {
+    display: none;
+    animation: appear .4s ease;
 }
 
-/* =========================
-   FORMULÁRIO
-========================= */
-select,
-textarea{
-    width:100%;
-    padding:15px;
-    margin-bottom:20px;
-    border-radius:15px;
-    border:1px solid var(--border);
-    background:rgba(255,255,255,0.05);
-    color:white;
-    font-size:1rem;
-    transition:0.3s;
+section.active { display: block; }
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-select:focus,
-textarea:focus{
-    outline:none;
-    border-color:var(--primary);
-    box-shadow:0 0 15px rgba(127,90,240,0.4);
+/* PAINÉIS */
+
+.hero,.card,.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow);
 }
 
-textarea{
-    min-height:120px;
-    resize:none;
+.hero {
+    border-radius: 26px;
+    padding: 60px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
 }
 
-/* BOTÃO PRINCIPAL */
-button.send{
-    padding:15px 40px;
-    border-radius:50px;
-    border:none;
-    background:linear-gradient(135deg,var(--primary),#9f7aea);
-    color:white;
-    font-weight:600;
-    cursor:pointer;
-    transition:0.3s;
-    display:block;
-    margin:auto;
+.hero h2 {
+    font-size: clamp(1.8rem,4vw,2.7rem);
+    margin-bottom: 15px;
 }
 
-button.send:hover{
-    transform:scale(1.07);
-    box-shadow:0 0 25px rgba(127,90,240,0.6);
+.hero h2 span { color: var(--primary); }
+
+.hero p {
+    max-width: 690px;
+    margin: auto;
+    color: var(--muted);
 }
 
-/* =========================
-   TEXTO DE DESTAQUE
-========================= */
-.destaque{
-    margin-top:25px;
-    padding:15px;
-    border-left:4px solid var(--secondary);
-    background:rgba(44,182,125,0.08);
-    border-radius:10px;
-    font-weight:500;
+.primary-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 25px;
+    border: 1px solid rgba(0,229,255,.5);
+    border-radius: 12px;
+    background: linear-gradient(100deg,#007f9f,#5941a6);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 0 25px rgba(0,229,255,.15);
+    transition: .3s;
 }
 
-/* =========================
-   FOOTER
-========================= */
-footer{
-    margin-top:100px;
-    padding:50px 20px;
-    text-align:center;
-    background:rgba(0,0,0,0.7);
-    border-top:1px solid var(--border);
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(0,229,255,.3);
+    filter: brightness(1.15);
 }
 
-.footer-grid{
-    display:flex;
-    justify-content:center;
-    gap:60px;
-    flex-wrap:wrap;
-    margin-bottom:30px;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+    margin-top: 25px;
 }
 
-footer h3{
-    margin-bottom:10px;
-    color:var(--primary);
+.card {
+    border-radius: 19px;
+    padding: 25px;
+    transition: .3s;
 }
 
-footer p{
-    color:var(--text-soft);
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0,229,255,.4);
 }
 
-.copy{
-    opacity:0.6;
-    margin-top:20px;
+.emoji {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 15px;
+    border-radius: 16px;
+    font-size: 1.7rem;
+    background: rgba(0,229,255,.08);
+    border: 1px solid rgba(0,229,255,.16);
 }
 
-/* =========================
-   RESPONSIVO PREMIUM
-========================= */
-@media(max-width:768px){
+.card h3 { margin-bottom: 9px; }
+.card p,.panel>p { color: var(--muted); font-size: .94rem; }
 
-    header h1{
-        font-size:2.2rem;
+.panel {
+    border-radius: 23px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    margin-bottom: 14px;
+    font-size: 1.6rem;
+}
+
+.notice,.warning {
+    padding: 18px;
+    margin-top: 22px;
+    border-radius: 13px;
+    background: rgba(80,227,194,.07);
+    border: 1px solid rgba(80,227,194,.25);
+    color: #c4f6e9;
+}
+
+.warning {
+    background: rgba(255,125,110,.07);
+    border-color: rgba(255,125,110,.3);
+    color: #ffd2ca;
+}
+
+/* CHAT */
+
+.chat {
+    height: 390px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    margin: 22px 0;
+    border-radius: 18px;
+    background: rgba(4,10,23,.8);
+    border: 1px solid var(--border);
+}
+
+.message {
+    max-width: 85%;
+    padding: 14px 17px;
+    border-radius: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: .94rem;
+}
+
+.bot {
+    align-self: flex-start;
+    color: #dcecff;
+    background: rgba(24,44,73,.95);
+    border: 1px solid rgba(0,229,255,.16);
+    border-bottom-left-radius: 4px;
+}
+
+.user {
+    align-self: flex-end;
+    color: white;
+    background: linear-gradient(120deg,#087e9d,#5943a5);
+    border: 1px solid rgba(0,229,255,.25);
+    border-bottom-right-radius: 4px;
+}
+
+.quick-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.quick-options button {
+    padding: 9px 14px;
+    color: var(--primary);
+    border: 1px solid rgba(0,229,255,.25);
+    border-radius: 30px;
+    background: rgba(0,229,255,.06);
+    transition: .25s;
+}
+
+.quick-options button:hover {
+    background: rgba(0,229,255,.16);
+}
+
+.chat-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+select,textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: #101c32;
+    color: var(--text);
+}
+
+select:focus,textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0,229,255,.09);
+}
+
+select option { background: #101c32; }
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+textarea::placeholder { color: #8292ad; }
+
+/* RESPIRAÇÃO */
+
+.exercise { text-align: center; }
+
+.breath-circle {
+    width: 170px;
+    height: 170px;
+    margin: 40px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    font-weight: 700;
+    background: radial-gradient(circle,#244f82,#12233f);
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 20px rgba(0,229,255,.4);
+    transition: transform 4s ease-in-out,box-shadow 4s ease-in-out;
+}
+
+.breath-circle.expand {
+    transform: scale(1.3);
+    box-shadow: 0 0 45px rgba(0,229,255,.65);
+}
+
+#breathInstruction { color: var(--primary); }
+#breathCounter { color: var(--muted); }
+
+.content-text h3 {
+    color: var(--primary);
+    margin: 22px 0 7px;
+}
+
+.content-text p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+#apoio a {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+#apoio a:hover { text-decoration: underline; }
+
+footer {
+    margin-top: 65px;
+    padding: 45px 20px;
+    text-align: center;
+    background: rgba(5,10,22,.85);
+    border-top: 1px solid var(--border);
+}
+
+footer h3 { color: var(--primary); margin-bottom: 10px; }
+footer p { color: var(--muted); font-size: .88rem; }
+
+button:focus-visible,a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+@media(max-width:650px) {
+    header { padding: 50px 18px; }
+    header h1 { letter-spacing: -1px; }
+    nav { gap: 4px; padding: 9px 5px; }
+    nav button { padding: 8px 10px; font-size: .77rem; }
+    main { margin: 25px auto; padding: 0 13px; }
+    .hero { padding: 40px 20px; }
+    .panel { padding: 21px; }
+    .message { max-width: 95%; }
+    .breath-circle { width: 145px; height: 145px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
-
-    .box{
-        padding:30px;
-        margin:30px 15px;
-    }
-
-    nav{
-        gap:12px;
-    }
-
-    nav button{
-        padding:10px 18px;
-        font-size:0.9rem;
-    }
-
-    .bot-message,
-    .user-message{
-        max-width:90%;
-    }
-}
-.particles span{
-    position:fixed;
-    bottom:-10px;
-    background:white;
-    border-radius:50%;
-    opacity:0.4;
-    animation: subir linear infinite;
-}
-
-@keyframes subir{
-    from{ transform:translateY(0); }
-    to{ transform:translateY(-110vh); }
 }
 </style>
 </head>
 
 <body>
 
-<div class="particles"></div>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
 
 <header>
-<h1>Espaço Terapêutico de Acolhimento Psicológico</h1>
-<p>Um ambiente seguro para expressar sentimentos e buscar apoio emocional</p>
+    <div class="header-tag">Ambiente digital de acolhimento</div>
+    <div class="logo">✧</div>
+    <h1>Espaço Terapêutico</h1>
+    <p>Um ambiente de acolhimento, reflexão, autoconhecimento e cuidado emocional.</p>
 </header>
 
-<nav>
-<button onclick="showSection('inicio')">Início</button>
-<button onclick="showSection('sobre')">Sobre Psicologia</button>
-<button onclick="showSection('contato')">Contato & Apoio</button>
+<nav aria-label="Navegação principal">
+    <button class="active" onclick="showSection('inicio',this)">Início</button>
+    <button onclick="showSection('conversa',this)">Conversar</button>
+    <button onclick="showSection('sentimentos',this)">Sentimentos</button>
+    <button onclick="showSection('autocuidado',this)">Autocuidado</button>
+    <button onclick="showSection('respiracao',this)">Respiração</button>
+    <button onclick="showSection('conhecimento',this)">Conhecimento</button>
+    <button onclick="showSection('apoio',this)">Apoio</button>
 </nav>
 
-<!-- ================= INICIO ================= -->
+<main>
+
+<!-- INÍCIO -->
+
 <section id="inicio" class="active">
-<div class="box">
-<h2>Como você está se sentindo hoje?</h2>
-
-<div class="chat-box" id="chat-box">
-<div class="bot-message">🤍 Acolhimento: Olá 🌿 Estou aqui para acolher você. Escreva o que está sentindo.</div>
-</div>
-
-<select id="sentimento">
-<option value="">Selecione seu sentimento</option>
-<option value="triste">😢 Tristeza</option>
-<option value="dor">💔 Dor</option>
-<option value="luto">🖤 Luto</option>
-<option value="arrependimento">😔 Arrependimento</option>
-<option value="cansaco">😩 Cansaço</option>
-<option value="raiva">😡 Raiva</option>
-<option value="depressao">🌧 Sentimento de Depressão</option>
-</select>
-
-
-<textarea id="pergunta" rows="3"
-placeholder="Escreva aqui o que está passando no seu coração..."></textarea>
-
-<button class="send" onclick="responder()">Enviar Mensagem</button>
-</div>
-</div>
-</section>
-
-<!-- ================= SOBRE ================= -->
-<section id="sobre">
-    <div class="box">
-        <h2>Sobre Psicologia e Acolhimento</h2></br>
-
+    <div class="hero">
+        <h2>Conecte-se com <span>você mesmo.</span></h2>
         <p>
-            A Psicologia é a ciência que estuda o comportamento humano, as emoções, os pensamentos e os processos mentais que influenciam a forma como cada pessoa percebe e interage com o mundo. 
-            Mais do que compreender sentimentos, a psicologia busca promover saúde emocional, equilíbrio e qualidade de vida.
-        </p>
-
-        <p>
-            Ao longo da vida, todos enfrentam desafios internos: momentos de tristeza, perdas significativas, conflitos, inseguranças, frustrações e dúvidas. 
-            Esses estados emocionais não representam fraqueza — fazem parte da experiência humana. 
-            A psicologia atua justamente na compreensão desses processos, oferecendo ferramentas para lidar com as dificuldades de forma mais saudável e consciente.
-        </p>
-
-        <p>
-            O acompanhamento psicológico proporciona um espaço seguro e confidencial, onde o indivíduo pode expressar livremente seus pensamentos e emoções sem julgamentos. 
-            A escuta ativa, a empatia e a validação dos sentimentos são pilares fundamentais desse processo. 
-            Quando alguém é ouvido com respeito e acolhimento, inicia-se um caminho de autoconhecimento e transformação.
-        </p>
-
-        <p>
-            Além do tratamento de transtornos como ansiedade, depressão e estresse, a psicologia também contribui para o desenvolvimento pessoal, fortalecimento da autoestima, melhoria de relacionamentos e construção de hábitos emocionais mais equilibrados. 
-            O objetivo não é eliminar as emoções difíceis, mas aprender a compreendê-las, aceitá-las e integrá-las de maneira saudável.
-        </p>
-
-        <p>
-            Buscar ajuda psicológica é um ato de coragem e responsabilidade consigo mesmo. 
-            Cuidar da saúde mental é tão importante quanto cuidar da saúde física. 
-            Investir no próprio bem-estar emocional é investir em uma vida mais consciente, leve e significativa.
-        </p>
-
-        <p class="destaque">
-            Buscar ajuda é um ato de coragem e autocuidado.
-        </p>
-    </div>
-</section>
-
-<!-- ================= CONTATO ================= -->
-<section id="contato">
-    <div class="box">
-
-        <h2>Autoajuda e Apoio Profissional</h2>
-
-        <p>
-            Cuidar da saúde emocional é um passo importante para uma vida mais equilibrada e consciente. 
-            Em momentos de angústia, tristeza profunda, ansiedade intensa ou pensamentos difíceis, 
-            buscar apoio é fundamental.
-        </p>
-
-        <p>
-            Caso esteja passando por uma situação urgente ou precise conversar imediatamente com alguém, 
-            você pode entrar em contato com serviços especializados que oferecem escuta acolhedora e gratuita.
-        </p>
-
-        <hr>
-
-        <p><strong>CVV – Centro de Valorização da Vida</strong></p>
-        <p><strong>Telefone:</strong> 188 (24 horas – gratuito em todo o Brasil)</p>
-        <p><strong>Site:</strong> https://www.cvv.org.br</p>
-
-        <p>
-            O atendimento do CVV é voluntário, anônimo e totalmente confidencial. 
-            Você pode ligar a qualquer hora do dia ou da noite para conversar com alguém preparado para ouvir 
+            Nem todos os dias são fáceis. Às vezes, precisamos desacelerar,
+            compreender nossos sentimentos e encontrar um espaço para refletir
             sem julgamentos.
         </p>
+        <button class="primary-button" onclick="showSection('conversa')">
+            Iniciar acolhimento →
+        </button>
+    </div>
 
-        <hr>
+    <div class="grid">
+        <div class="card">
+            <div class="emoji">💜</div>
+            <h3>Escuta e acolhimento</h3>
+            <p>Um espaço digital para expressar pensamentos e sentimentos.</p>
+        </div>
+        <div class="card">
+            <div class="emoji">✧</div>
+            <h3>Autoconhecimento</h3>
+            <p>Reconheça suas emoções e aprenda a respeitar seus limites.</p>
+        </div>
+        <div class="card">
+            <div class="emoji">🧘</div>
+            <h3>Equilíbrio emocional</h3>
+            <p>Conheça exercícios simples de relaxamento e reflexão.</p>
+        </div>
+    </div>
 
-        <p>
-            Se preferir acompanhamento contínuo, considere procurar um psicólogo ou profissional da saúde mental 
-            da sua confiança. O apoio profissional pode auxiliar no desenvolvimento do autoconhecimento, 
-            no fortalecimento emocional e na construção de estratégias para enfrentar desafios da vida.
-        </p>
+    <div class="notice">
+        <strong>Uma mensagem para você:</strong>
+        Não é necessário resolver tudo hoje. Respeite seu tempo e permita-se dar pequenos passos.
+    </div>
+</section>
 
-        <p class="destaque">
-            Você não precisa enfrentar tudo sozinho(a). Buscar ajuda é um ato de coragem.
+<!-- CONVERSA -->
+
+<section id="conversa">
+    <div class="panel">
+        <h2>✧ Conversa de acolhimento</h2>
+        <p>Compartilhe o que está sentindo. Você pode escrever livremente ou escolher uma opção.</p>
+
+        <div class="chat" id="chat" aria-live="polite" aria-label="Mensagens da conversa">
+            <div class="message bot">
+                Olá! Seja bem-vindo(a). ✨
+
+                Como você está se sentindo neste momento?
+
+                Estou aqui para ajudar você a refletir.
+            </div>
+        </div>
+
+        <div class="quick-options">
+            <button onclick="quickMessage('Estou triste')">😢 Tristeza</button>
+            <button onclick="quickMessage('Estou ansioso')">🌧 Ansiedade</button>
+            <button onclick="quickMessage('Estou sozinho')">💔 Solidão</button>
+            <button onclick="quickMessage('Estou cansado')">😔 Cansaço</button>
+            <button onclick="quickMessage('Preciso recuperar a esperança')">🌱 Esperança</button>
+            <button onclick="quickMessage('Estou estressado')">⚡ Estresse</button>
+            <button onclick="quickMessage('Tenho problemas no relacionamento')">🤝 Relacionamentos</button>
+        </div>
+
+        <div class="chat-controls">
+            <select id="feeling">
+                <option value="">Como você está se sentindo?</option>
+                <option value="tristeza">Tristeza</option>
+                <option value="ansiedade">Ansiedade</option>
+                <option value="solidao">Solidão</option>
+                <option value="luto">Luto</option>
+                <option value="raiva">Raiva</option>
+                <option value="cansaco">Cansaço</option>
+                <option value="medo">Medo</option>
+                <option value="autoestima">Baixa autoestima</option>
+                <option value="esperanca">Esperança</option>
+                <option value="estresse">Estresse</option>
+                <option value="relacionamentos">Relacionamentos</option>
+            </select>
+
+            <textarea id="messageInput"
+                placeholder="Escreva o que está passando pela sua mente..."
+                aria-label="Sua mensagem"></textarea>
+
+            <button class="primary-button" onclick="sendMessage()">Enviar mensagem →</button>
+        </div>
+
+        <div class="notice">
+            Este assistente utiliza respostas educativas pré-escritas.
+            Não é um psicólogo, não realiza diagnósticos e não substitui acompanhamento profissional.
+            Evite compartilhar informações pessoais ou identificáveis.
+        </div>
+    </div>
+</section>
+
+<!-- SENTIMENTOS -->
+
+<section id="sentimentos">
+    <div class="panel">
+        <h2>✧ Como você está hoje?</h2>
+        <p>Reconhecer uma emoção pode ser o primeiro passo para compreender o que está acontecendo.</p>
+
+        <div class="grid">
+            <div class="card"><div class="emoji">😊</div><h3>Alegria</h3><p>O que aconteceu hoje que trouxe felicidade?</p></div>
+            <div class="card"><div class="emoji">😢</div><h3>Tristeza</h3><p>Existe algo que você gostaria de conversar?</p></div>
+            <div class="card"><div class="emoji">😰</div><h3>Ansiedade</h3><p>O que está preocupando você neste momento?</p></div>
+            <div class="card"><div class="emoji">💔</div><h3>Saudade</h3><p>Algumas ausências deixam marcas profundas.</p></div>
+            <div class="card"><div class="emoji">😡</div><h3>Raiva</h3><p>Reconhecer seus sentimentos ajuda a refletir antes de agir.</p></div>
+            <div class="card"><div class="emoji">🌿</div><h3>Esperança</h3><p>Quais pequenos passos você gostaria de dar?</p></div>
+            <div class="card"><div class="emoji">😨</div><h3>Medo</h3><p>O que poderia ajudar você a se sentir mais seguro?</p></div>
+            <div class="card"><div class="emoji">🤝</div><h3>Relacionamentos</h3><p>Como estão suas relações e seus limites?</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- AUTOCUIDADO -->
+
+<section id="autocuidado">
+    <div class="panel">
+        <h2>✧ Práticas de autocuidado</h2>
+
+        <div class="grid">
+            <div class="card"><div class="emoji">📝</div><h3>Escreva seus pensamentos</h3><p>Reserve alguns minutos para organizar o que está sentindo.</p></div>
+            <div class="card"><div class="emoji">🚶</div><h3>Faça uma caminhada</h3><p>Se possível, reserve um momento para movimentar o corpo.</p></div>
+            <div class="card"><div class="emoji">💧</div><h3>Cuide de si</h3><p>Beba água, descanse e respeite suas necessidades.</p></div>
+            <div class="card"><div class="emoji">❤️</div><h3>Conecte-se</h3><p>Converse com alguém em quem você confia.</p></div>
+            <div class="card"><div class="emoji">🌳</div><h3>Tenha contato com a natureza</h3><p>Se puder, passe algum tempo em um ambiente tranquilo.</p></div>
+            <div class="card"><div class="emoji">📵</div><h3>Faça uma pausa</h3><p>Desconecte-se um pouco das telas e das cobranças.</p></div>
+        </div>
+
+        <div class="notice">
+            Autocuidado não significa resolver tudo sozinho.
+            Pedir ajuda também é uma forma de cuidar de si.
+        </div>
+    </div>
+</section>
+
+<!-- RESPIRAÇÃO -->
+
+<section id="respiracao">
+    <div class="panel exercise">
+        <h2>✧ Momento de respiração</h2>
+        <p>Um exercício simples para desacelerar e prestar atenção no momento presente.</p>
+
+        <div class="breath-circle" id="breathCircle">Pronto?</div>
+
+        <h3 id="breathInstruction">Prepare-se para começar.</h3>
+        <p id="breathCounter">Faça o exercício no seu próprio ritmo.</p>
+
+        <button class="primary-button" id="breathButton" onclick="startBreathing()">
+            Iniciar exercício
+        </button>
+
+        <p style="margin-top:25px;color:var(--muted)">
+            Se sentir desconforto, tontura ou falta de ar, interrompa o exercício
+            e respire naturalmente.
         </p>
     </div>
 </section>
+
+<!-- CONHECIMENTO -->
+
+<section id="conhecimento">
+    <div class="panel content-text">
+        <h2>✧ Conhecimento e saúde emocional</h2>
+
+        <h3>Ansiedade</h3>
+        <p>A ansiedade pode envolver preocupação, tensão e sensação de alerta.
+        Quando frequente ou prejudicial à rotina, merece atenção e avaliação profissional.</p>
+
+        <h3>Autoestima</h3>
+        <p>A autoestima envolve a maneira como percebemos e valorizamos a nós mesmos.
+        Desenvolvê-la é um processo que pode envolver autoconhecimento e respeito aos próprios limites.</p>
+
+        <h3>Luto e saudade</h3>
+        <p>O luto é uma experiência individual. Cada pessoa pode vivenciar a perda
+        de maneira diferente. Não existe um prazo único para elaborar uma ausência.</p>
+
+        <h3>Relacionamentos</h3>
+        <p>Relações saudáveis envolvem respeito, diálogo, limites e consideração pelos sentimentos de todos.</p>
+
+        <h3>Estresse</h3>
+        <p>O estresse pode aparecer diante de situações difíceis ou exigências excessivas.
+        Descanso, apoio social e orientação profissional podem ajudar.</p>
+
+        <h3>Solidão</h3>
+        <p>A solidão pode ser vivenciada mesmo quando estamos rodeados de pessoas.
+        Criar conexões seguras e procurar apoio pode fazer diferença.</p>
+
+        <div class="notice">
+            Informação e reflexão são importantes, mas não substituem avaliação
+            e tratamento realizados por profissionais habilitados.
+        </div>
+    </div>
+</section>
+
+<!-- APOIO -->
+
+<section id="apoio">
+    <div class="panel">
+        <h2>✧ Onde encontrar ajuda</h2>
+        <p>Você não precisa enfrentar momentos difíceis sozinho(a).
+        Existem serviços e profissionais preparados para oferecer apoio.</p>
+
+        <div class="card" style="margin-top:22px">
+            <h3>CVV – Centro de Valorização da Vida</h3>
+            <p>Escuta e apoio emocional, gratuito e sigiloso.</p>
+            <h2 style="color:var(--primary);font-size:2.5rem;margin:10px 0">188</h2>
+            <p>Atendimento telefônico 24 horas.</p>
+            <a href="https://www.cvv.org.br/" target="_blank" rel="noopener noreferrer">
+                Acessar site oficial →
+            </a>
+        </div>
+
+        <div class="warning">
+            <strong>Se você estiver em perigo imediato:</strong>
+            <p>Procure alguém de confiança, não permaneça sozinho(a) se estiver em risco
+            e procure atendimento de emergência.</p>
+            <p><strong>SAMU: 192</strong></p>
+            <p>Também procure uma UPA ou pronto-socorro.</p>
+            <p>O CVV 188 oferece apoio emocional, mas não substitui atendimento médico de emergência.</p>
+        </div>
+
+        <div class="notice">
+            Para acompanhamento psicológico, procure um psicólogo devidamente
+            habilitado e registrado no Conselho Regional de Psicologia.
+        </div>
+    </div>
+</section>
+
+</main>
+
 <footer>
-<div class="footer-grid">
-<div><h3>Missão</h3><p>Oferecer espaço seguro de acolhimento.</p></div>
-<div><h3>Importante</h3><p>Não substitui acompanhamento profissional.</p></div>
-<div><h3>Autocuidado</h3><p>Respeite seus limites emocionais.</p></div>
-</div>
-<div class="copy">© 2026 Espaço Terapêutico</div>
+    <h3>✧ Espaço Terapêutico</h3>
+    <p>Um ambiente digital de acolhimento, reflexão e conscientização emocional.</p>
+    <p style="margin-top:15px">© 2026 Espaço Terapêutico. Todos os direitos reservados.</p>
+    <p style="margin-top:10px">Plataforma educativa. Não substitui atendimento psicológico.</p>
 </footer>
 
 <script>
 
-/* =====================================================
-   CONFIGURAÇÕES GERAIS
-===================================================== */
+/* NAVEGAÇÃO */
 
-const chat = document.getElementById("chat-box");
-const inputPergunta = document.getElementById("pergunta");
-const selectSentimento = document.getElementById("sentimento");
-
-let historico = []; // memória simples da conversa
-
-/* =====================================================
-   NAVEGAÇÃO ENTRE SEÇÕES
-===================================================== */
-
-function showSection(id){
-
-    document.querySelectorAll("section").forEach(sec=>{
-        sec.classList.remove("active");
+function showSection(id,button) {
+    document.querySelectorAll("main section").forEach(section => {
+        section.classList.remove("active");
     });
 
-    const target = document.getElementById(id);
-    if(target){
-        target.classList.add("active");
-        window.scrollTo({ top:0, behavior:"smooth" });
+    const section = document.getElementById(id);
+    if (!section) return;
+
+    section.classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll("nav button").forEach(btn => {
+            if (btn.getAttribute("onclick")?.includes(id)) {
+                btn.classList.add("active");
+            }
+        });
     }
+
+    window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* =====================================================
-   BANCO DE RESPOSTAS
-===================================================== */
+/* NORMALIZAÇÃO DE TEXTO */
 
-const respostas = {
-    triste:[
-        "Eu sinto muito que esteja se sentindo assim.",
-        "A tristeza também passa, mesmo que pareça longa.",
-        "Permita-se sentir sem se julgar.",
-        "Você merece acolhimento.",
-        "Dias difíceis não definem quem você é."
+function normalizeText(value) {
+    return value
+        .toLocaleLowerCase("pt-BR")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"");
+}
+
+/* CHAT */
+
+const chat = document.getElementById("chat");
+let awaitingFollowUp = null;
+
+function addMessage(text,type) {
+    const div = document.createElement("div");
+    div.className = "message " + type;
+    div.textContent = text;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function quickMessage(text) {
+    document.getElementById("messageInput").value = text;
+    sendMessage();
+}
+
+/* ALERTA DE SITUAÇÃO DE RISCO */
+
+function detectRisk(text) {
+    const normalized = normalizeText(text);
+
+    const patterns = [
+        /\b(quero|vou|penso em|estou pensando em)\s+(me\s+)?(matar|suicidar)\b/,
+        /\btirar minha vida\b/,
+        /\bacabar com (a )?minha vida\b/,
+        /\bnao quero mais viver\b/,
+        /\bquero morrer\b/,
+        /\bseria melhor morrer\b/,
+        /\bme machucar\b/,
+        /\bme ferir\b/,
+        /\bme cortar\b/,
+        /\bnao aguento mais viver\b/
+    ];
+
+    return patterns.some(pattern => pattern.test(normalized));
+}
+
+/* IDENTIFICAÇÃO DE ASSUNTOS */
+
+function identifyTopic(text) {
+    const normalized = normalizeText(text);
+
+    const topics = {
+        ansiedade: [
+            "ansioso","ansiosa","ansiedade","preocupado","preocupada",
+            "nervoso","nervosa","panico","crise de ansiedade","agoniado"
+        ],
+        tristeza: [
+            "triste","tristeza","chorando","desanimado","desanimada",
+            "infeliz","sofrimento","abatido","vazio","sem animo"
+        ],
+        solidao: [
+            "sozinho","sozinha","solidao","ninguem","abandonado",
+            "abandonada","isolado","isolada","sem amigos"
+        ],
+        luto: [
+            "luto","morreu","falecimento","perdi alguem","saudade",
+            "perda","faleceu","ausencia"
+        ],
+        raiva: [
+            "raiva","odio","irritado","irritada","revoltado",
+            "revoltada","furioso","furiosa","nervosismo"
+        ],
+        cansaco: [
+            "cansado","cansada","exausto","exausta","esgotado",
+            "esgotada","sem energia","sobrecarregado","sobrecarregada"
+        ],
+        autoestima: [
+            "nao gosto de mim","nao me valorizo","inferior","inutil",
+            "autoestima","nao sou bom","nao sou boa","me sinto feio",
+            "me sinto feia"
+        ],
+        medo: [
+            "medo","assustado","assustada","inseguranca","receio",
+            "apavorado","apavorada","temor"
+        ],
+        esperanca: [
+            "esperanca","esperancoso","esperancosa","motivacao",
+            "recomecar","novo comeco","quero melhorar","objetivo"
+        ],
+        estresse: [
+            "estresse","estressado","estressada","pressao",
+            "muita cobranca","trabalho demais","sobrecarga","tensao"
+        ],
+        relacionamentos: [
+            "relacionamento","casamento","namoro","briga","discussao",
+            "parceiro","parceira","marido","esposa","termino",
+            "separacao","desentendimento"
+        ]
+    };
+
+    for (const topic in topics) {
+        if (topics[topic].some(word => normalized.includes(word))) {
+            return topic;
+        }
+    }
+
+    return null;
+}
+
+/* BANCO DE RESPOSTAS
+   11 temas com 6 respostas cada: 66 respostas educativas. */
+
+const responses = {
+    ansiedade: [
+        "A ansiedade pode fazer o futuro parecer urgente e ameaçador. Tente voltar sua atenção para o que está ao seu alcance neste momento.",
+        "Quando a preocupação aumenta, pode ajudar separar o que você sabe do que está imaginando que talvez aconteça.",
+        "Você não precisa resolver todos os problemas de uma só vez. Escolher apenas o próximo passo já pode ser suficiente por agora.",
+        "Se for confortável, observe seus pés apoiados no chão e nomeie três coisas que consegue ver ao seu redor.",
+        "A ansiedade merece acolhimento, não críticas. Perceber o que a intensifica pode ser um começo para buscar formas de cuidado.",
+        "Tente diminuir o ritmo por alguns instantes. Faça uma pausa e respire naturalmente, sem forçar o ar."
     ],
-    dor:[
-        "Sua dor é válida.",
-        "Você não precisa enfrentar isso sozinho.",
-        "Descansar também é coragem.",
-        "Eu estou aqui com você.",
-        "Você é importante."
+
+    tristeza: [
+        "Sinto muito que este momento esteja sendo difícil. Você não precisa fingir estar bem nem apressar o que está sentindo.",
+        "A tristeza pode ter muitas causas. Dar nome ao sentimento, sem se julgar, pode ajudar a entender do que você precisa.",
+        "Talvez hoje seja suficiente cuidar do básico: beber água, comer algo, descansar e procurar uma pessoa acolhedora.",
+        "Você merece ser ouvido com respeito. Se quiser, pode contar apenas a parte da situação que se sentir confortável em compartilhar.",
+        "Um dia difícil não define toda a sua história. Procure não exigir de si mesmo uma solução imediata.",
+        "Se essa tristeza persistir, ficar intensa ou atrapalhar sua rotina, conversar com um profissional de saúde pode ajudar."
     ],
-    luto:[
-        "O luto tem seu próprio tempo.",
-        "Honrar memórias é uma forma de amor.",
-        "É permitido sentir saudade.",
-        "Chorar também é amor.",
-        "Seu tempo emocional é único."
+
+    solidao: [
+        "Sentir solidão pode doer, mesmo quando existem pessoas por perto. Esse sentimento merece atenção e acolhimento.",
+        "Às vezes, um contato pequeno já é um começo: mandar uma mensagem para alguém em quem você confia.",
+        "Você não precisa encontrar as palavras perfeitas para pedir companhia. Pode simplesmente dizer que gostaria de conversar.",
+        "A sensação de estar só não significa que você não tenha valor ou que não mereça vínculos saudáveis.",
+        "Pense em um lugar ou atividade em que seja possível encontrar pessoas com interesses em comum, respeitando seu ritmo.",
+        "Se quiser, podemos pensar em uma maneira simples e segura de se aproximar de alguém de confiança."
     ],
-    arrependimento:[
-        "Errar faz parte do crescimento.",
-        "Sempre existe um novo começo.",
-        "Você pode aprender com isso.",
-        "Perdoar-se é libertador.",
-        "Recomeçar é possível."
+
+    luto: [
+        "A perda de alguém importante pode trazer sentimentos diferentes, e eles nem sempre aparecem em uma ordem definida.",
+        "Não existe um prazo único para o luto. Comparar sua experiência com a de outras pessoas pode aumentar a cobrança.",
+        "Lembrar de alguém pode trazer saudade e carinho ao mesmo tempo. Você pode respeitar o que cada lembrança desperta.",
+        "Em momentos de perda, aceitar apoio prático e emocional pode tornar os dias um pouco menos pesados.",
+        "Se hoje estiver difícil, tente escolher uma pequena necessidade para cuidar e permita-se descansar.",
+        "Falar sobre a pessoa ou sobre a ausência pode ser significativo, desde que você se sinta à vontade."
     ],
-    cansaco:[
-        "Você não precisa dar conta de tudo.",
-        "Respeite seus limites.",
-        "Pausa também é produtividade emocional.",
-        "Respire fundo.",
-        "Cuide de você."
+
+    raiva: [
+        "A raiva pode sinalizar que algo importante para você foi ultrapassado. Vale reconhecer o sentimento antes de decidir como agir.",
+        "Se a emoção estiver muito intensa, afastar-se por alguns minutos de uma discussão pode ajudar a evitar atitudes impulsivas.",
+        "Tente identificar o que está por trás da raiva: frustração, medo, injustiça, cansaço ou algum limite desrespeitado.",
+        "Você pode expressar que ficou incomodado sem ofender ou ameaçar. Falar sobre o fato e sobre seu limite pode ajudar.",
+        "Não é necessário resolver um conflito enquanto todos estão muito alterados. Uma pausa combinada pode ser útil.",
+        "Se sentir que pode machucar alguém ou a si mesmo, afaste-se da situação e procure ajuda humana imediatamente."
     ],
-    raiva:[
-        "Reconhecer a raiva já é maturidade.",
-        "Respire antes de reagir.",
-        "Sua emoção é válida.",
-        "Transforme isso em força consciente.",
-        "Você consegue lidar com isso."
+
+    cansaco: [
+        "O cansaço pode ser físico, emocional ou os dois. Reconhecer seus limites não é sinal de fraqueza.",
+        "Talvez seja possível escolher uma tarefa que possa esperar e reservar alguns minutos para descansar.",
+        "Quando muitas responsabilidades se acumulam, dividir uma tarefa em etapas menores pode torná-la mais manejável.",
+        "Você também merece receber cuidado. Pense se há alguém com quem possa dividir uma preocupação ou pedir ajuda prática.",
+        "Observe se suas necessidades básicas estão sendo atendidas: sono, alimentação, água, pausas e acompanhamento de saúde quando necessário.",
+        "Se o cansaço for persistente ou intenso, vale conversar com um profissional de saúde para investigar possíveis causas."
     ],
-    depressao:[
-        "Seu sofrimento é real.",
-        "Você não está sozinho.",
-        "Pequenos passos importam.",
-        "Existe esperança.",
-        "Buscar ajuda é coragem."
+
+    autoestima: [
+        "Seu valor não depende de agradar a todas as pessoas ou de cumprir expectativas impossíveis.",
+        "Tente falar consigo com a mesma consideração que ofereceria a alguém querido que estivesse passando por uma dificuldade.",
+        "Uma falha ou um momento complicado não resume quem você é. Pessoas podem aprender e mudar ao longo do tempo.",
+        "Pode ajudar reconhecer uma qualidade sua ou uma situação difícil que você conseguiu atravessar, mesmo que pareça pequena.",
+        "Comparações constantes podem ser injustas, porque você conhece suas próprias dificuldades e vê apenas parte da vida dos outros.",
+        "Construir autoestima pode ser um processo. Apoio psicológico pode ajudar a compreender padrões de autocrítica."
+    ],
+
+    medo: [
+        "Sentir medo não significa fraqueza. Ele pode indicar que algo parece incerto ou ameaçador para você.",
+        "Se for seguro, tente separar o perigo que está presente agora das possibilidades que sua mente está antecipando.",
+        "Você não precisa enfrentar tudo de uma vez. Um passo pequeno e realista pode ser suficiente.",
+        "Pense em alguém de confiança com quem possa conversar sobre esse receio, sem precisar resolver tudo sozinho.",
+        "Quando o medo aparece, observar o ambiente e perceber onde você está pode ajudar a recuperar a orientação no presente.",
+        "Se o medo estiver limitando sua vida ou causando sofrimento frequente, um profissional pode ajudar a avaliar o que está acontecendo."
+    ],
+
+    esperanca: [
+        "A esperança não exige que tudo esteja bem. Às vezes, ela começa com a possibilidade de tentar mais um pequeno passo.",
+        "Pense em algo simples que gostaria de tornar um pouco melhor nesta semana. Um objetivo pequeno também tem importância.",
+        "Recomeçar não apaga o que aconteceu. Significa considerar que ainda podem existir caminhos diferentes.",
+        "Você pode reconhecer as dificuldades e, ao mesmo tempo, manter espaço para possibilidades futuras.",
+        "Lembre-se de uma ocasião em que conseguiu lidar com algo difícil. O que daquela experiência poderia ser útil agora?",
+        "Não é preciso sentir motivação o tempo todo. Uma rotina possível e apoio adequado podem ajudar a sustentar mudanças."
+    ],
+
+    estresse: [
+        "O estresse pode aumentar quando as exigências parecem maiores do que os recursos disponíveis. Vale observar o que está pesando mais.",
+        "Tente listar o que precisa ser feito e escolher uma prioridade realista, em vez de tentar resolver tudo ao mesmo tempo.",
+        "Pequenas pausas podem ajudar a perceber suas necessidades. Se possível, afaste-se por alguns minutos da fonte de tensão.",
+        "Nem toda responsabilidade precisa ser carregada sozinho. Avalie se pode pedir ajuda, negociar prazos ou dividir tarefas.",
+        "Sono, alimentação, movimento e descanso influenciam o bem-estar, embora não resolvam sozinhos todas as causas do estresse.",
+        "Se o estresse estiver frequente ou prejudicando sua saúde e rotina, procure orientação de um profissional."
+    ],
+
+    relacionamentos: [
+        "Relações saudáveis precisam de respeito, escuta e espaço para que cada pessoa expresse seus limites.",
+        "Em uma conversa difícil, pode ajudar falar sobre como você se sente e sobre situações concretas, evitando acusações generalizadas.",
+        "Você pode amar alguém e ainda assim reconhecer que determinados comportamentos não são aceitáveis.",
+        "Tente perceber se existe abertura dos dois lados para conversar, assumir responsabilidades e construir mudanças.",
+        "Não é sua obrigação resolver sozinho os conflitos de uma relação. Apoio de pessoas confiáveis pode ajudar a enxergar alternativas.",
+        "Se houver ameaça, violência, controle ou medo pela sua segurança, priorize sua proteção e procure apoio especializado."
     ]
 };
 
-/* =====================================================
-   UTILITÁRIOS
-===================================================== */
+const generalResponses = [
+    "Obrigado por compartilhar isso. Quero compreender melhor o que você está vivendo. O que mais tem ocupado sua mente?",
+    "Estou acompanhando o que você escreveu. Qual parte dessa situação tem sido mais difícil para você?",
+    "Você pode falar no seu próprio ritmo. O que gostaria que alguém entendesse sobre o que está acontecendo?",
+    "Às vezes, organizar os acontecimentos ajuda a entender o que estamos sentindo. Por onde você gostaria de começar?",
+    "Não precisa encontrar uma resposta perfeita agora. O que seria mais importante cuidar neste momento?",
+    "Obrigado por confiar esse pensamento a este espaço. Existe alguém de confiança com quem você também possa conversar?"
+];
 
-function respostaAleatoria(lista){
-    return lista[Math.floor(Math.random() * lista.length)];
+const followUpResponses = [
+    "Obrigado por explicar um pouco mais. O que você sente que precisaria neste momento: ser ouvido, descansar ou pensar em um próximo passo?",
+    "Entendo. Podemos olhar para isso com calma, sem exigir que você resolva tudo agora. Qual seria um passo pequeno e possível?",
+    "O que você contou merece atenção. Existe alguém de confiança que poderia oferecer companhia ou apoio nessa situação?",
+    "Tente considerar suas necessidades imediatas. Há algo simples e seguro que poderia tornar as próximas horas um pouco mais tranquilas?",
+    "Você não precisa compartilhar mais do que deseja. O que gostaria que fosse diferente nessa situação?",
+    "Agradeço por continuar a conversa. O que você gostaria de priorizar agora?"
+];
+
+/* EVITA REPETIR A MESMA RESPOSTA EM SEGUIDA */
+
+const lastResponseIndex = {};
+
+function chooseResponse(topic) {
+    const options = responses[topic];
+    if (!options || options.length === 0) return null;
+
+    let index = Math.floor(Math.random() * options.length);
+
+    if (options.length > 1 && index === lastResponseIndex[topic]) {
+        index = (index + 1 + Math.floor(Math.random() * (options.length - 1))) % options.length;
+    }
+
+    lastResponseIndex[topic] = index;
+    return options[index];
 }
 
-function detectarEmergencia(texto){
-    const padrao = /(morrer|me matar|acabar com tudo|quero sumir|não aguento|tirar minha vida)/i;
-    return padrao.test(texto);
+function chooseRandom(list) {
+    return list[Math.floor(Math.random() * list.length)];
 }
 
-function adicionarMensagem(texto, classe){
-    const msg = document.createElement("div");
-    msg.className = classe;
-    msg.innerText = texto;
-    chat.appendChild(msg);
-    chat.scrollTop = chat.scrollHeight;
-    return msg;
-}
+/* PROCESSAMENTO DA CONVERSA */
 
-function efeitoDigitacao(elemento, texto, velocidade=20){
-    elemento.innerText = "";
-    let i = 0;
+function sendMessage() {
+    const input = document.getElementById("messageInput");
+    const feeling = document.getElementById("feeling");
 
-    function digitar(){
-        if(i < texto.length){
-            elemento.innerText += texto.charAt(i);
-            i++;
-            chat.scrollTop = chat.scrollHeight;
-            setTimeout(digitar, velocidade);
+    const message = input.value.trim();
+    const selectedFeeling = feeling.value;
+
+    if (!message && !selectedFeeling) {
+        alert("Escreva uma mensagem ou selecione um sentimento.");
+        input.focus();
+        return;
+    }
+
+    const text = normalizeText(message + " " + selectedFeeling);
+    const visibleMessage = message || feeling.options[feeling.selectedIndex].text;
+
+    addMessage(visibleMessage,"user");
+    input.value = "";
+    feeling.value = "";
+
+    const detectedTopic = identifyTopic(text);
+
+    window.setTimeout(() => {
+        let reply;
+
+        if (detectRisk(text)) {
+            awaitingFollowUp = null;
+
+            reply =
+                "Obrigado por compartilhar algo tão importante. Quero levar o que você disse a sério.\n\n" +
+                "Você está em perigo imediato ou pensando em tirar sua vida agora?\n\n" +
+                "Se houver risco imediato, procure uma pessoa de confiança agora, evite ficar sozinho(a) e vá a uma UPA ou pronto-socorro. Em uma emergência médica, ligue 192 (SAMU). O CVV atende pelo 188, gratuitamente, para apoio emocional.\n\n" +
+                "Este assistente automatizado não consegue oferecer atendimento de emergência. Você merece apoio humano e especializado agora.";
+
+        } else if (detectedTopic && responses[detectedTopic]) {
+            const answer = chooseResponse(detectedTopic);
+
+            reply = answer +
+                "\n\nSe quiser continuar: o que nessa situação mais precisa de atenção para você agora?";
+
+            awaitingFollowUp = detectedTopic;
+
+        } else if (awaitingFollowUp) {
+            reply = chooseRandom(followUpResponses);
+            awaitingFollowUp = null;
+
+        } else {
+            reply = chooseRandom(generalResponses);
         }
-    }
 
-    digitar();
+        addMessage(reply,"bot");
+    },350);
 }
 
-/* =====================================================
-   FUNÇÃO PRINCIPAL
-===================================================== */
+/* ENTER PARA ENVIAR */
 
-function responder(){
-
-    const sentimento = selectSentimento.value;
-    const perguntaOriginal = inputPergunta.value.trim();
-    const pergunta = perguntaOriginal.toLowerCase();
-
-    if(!sentimento && !pergunta) return;
-
-    // Mensagem usuário
-    adicionarMensagem("🧍 Você: " + (perguntaOriginal || sentimento), "user-message");
-
-    historico.push(perguntaOriginal || sentimento);
-
-    let respostaFinal;
-
-    if(detectarEmergencia(pergunta)){
-        respostaFinal = "Se você estiver em risco imediato, ligue 188 (CVV 24h – gratuito). Você é importante 🤍";
+document.getElementById("messageInput").addEventListener("keydown",function(event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
     }
-    else if(sentimento && respostas[sentimento]){
-        respostaFinal = respostaAleatoria(respostas[sentimento]);
-    }
-    else if(pergunta.includes("sozinho")){
-        respostaFinal = "Sentir-se sozinho dói muito. Você merece apoio e conexão.";
-    }
-    else if(pergunta.includes("medo")){
-        respostaFinal = "O medo é uma resposta natural. Vamos respirar juntos por um momento.";
-    }
-    else{
-        respostaFinal = "Obrigado por compartilhar. Estou aqui com você. 💜";
-    }
+});
 
-    // Indicador digitando
-    const typing = adicionarMensagem("🤍 Acolhimento está digitando...", "bot-message");
+/* RESPIRAÇÃO GUIADA */
 
-    setTimeout(()=>{
+let breathingTimer = null;
+let breathingRunning = false;
 
-        typing.remove();
+function startBreathing() {
+    if (breathingRunning) return;
 
-        const botMsg = document.createElement("div");
-        botMsg.className = "bot-message";
-        chat.appendChild(botMsg);
+    breathingRunning = true;
 
-        efeitoDigitacao(botMsg, "🤍 Acolhimento: " + respostaFinal, 20);
+    const circle = document.getElementById("breathCircle");
+    const instruction = document.getElementById("breathInstruction");
+    const counter = document.getElementById("breathCounter");
+    const button = document.getElementById("breathButton");
 
-    }, 900);
+    const steps = [
+        {text:"Inspire suavemente",duration:4000,expand:true},
+        {text:"Expire suavemente",duration:6000,expand:false}
+    ];
 
-    inputPergunta.value = "";
-    selectSentimento.value = "";
-}
+    let index = 0;
+    let repetitions = 0;
 
-/* =====================================================
-   PARTÍCULAS FLUTUANTES SEGURAS
-===================================================== */
+    button.textContent = "Exercício em andamento";
 
-document.addEventListener("DOMContentLoaded", ()=>{
-
-    const particlesContainer = document.querySelector(".particles");
-
-    if(particlesContainer){
-        for(let i=0;i<25;i++){
-            const span = document.createElement("span");
-            span.style.left = Math.random()*100 + "vw";
-            span.style.animationDuration = (15 + Math.random()*15) + "s";
-            span.style.width = span.style.height = (4 + Math.random()*6) + "px";
-            particlesContainer.appendChild(span);
+    function runStep() {
+        if (repetitions >= 5) {
+            breathingRunning = false;
+            circle.classList.remove("expand");
+            circle.textContent = "Concluído";
+            instruction.textContent = "Exercício finalizado.";
+            counter.textContent = "Respeite seu ritmo e continue respirando naturalmente.";
+            button.textContent = "Repetir exercício";
+            return;
         }
+
+        const step = steps[index];
+
+        instruction.textContent = step.text;
+        circle.classList.toggle("expand",step.expand);
+        circle.textContent = step.expand ? "Inspire" : "Expire";
+        counter.textContent = "Ciclo " + (repetitions + 1) + " de 5";
+
+        breathingTimer = setTimeout(() => {
+            if (index === 1) repetitions++;
+            index = (index + 1) % 2;
+            runStep();
+        },step.duration);
     }
 
-    showSection("inicio");
+    runStep();
+}
+
+/* LIMPEZA */
+
+window.addEventListener("beforeunload",() => {
+    if (breathingTimer) clearTimeout(breathingTimer);
 });
 
 </script>
+
 </body>
 </html>
