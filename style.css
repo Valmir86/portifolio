@@ -882,3 +882,68 @@ nav a[aria-current="location"] {
     }
 }
 
+/* FADE-IN */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* BOTÃO VOLTAR AO TOPO */
+#backToTop {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 999;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid rgba(0, 234, 255, 0.4);
+    border-radius: 50%;
+
+    background: #00cfe8;
+    color: #07111d;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition: 0.3s ease;
+}
+
+#backToTop.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backToTop:hover {
+    background: #00ffae;
+    box-shadow: 0 0 20px rgba(0, 234, 255, 0.4);
+}
+
+/* MENU ATIVO */
+nav a[aria-current="location"] {
+    color: #00eaff;
+}
+
+/* ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+    .fade-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
